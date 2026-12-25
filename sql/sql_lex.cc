@@ -1657,6 +1657,8 @@ bool Lex_input_stream::get_text(Lex_string_with_metadata_st *dst, uint sep,
       found_escape=1;
       if (eof())
         return true;
+      if (yyPeek() & 0x80)
+        is_8bit= true;
       yySkip();
     }
     else if (c == sep)
